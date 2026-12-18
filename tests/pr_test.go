@@ -26,6 +26,7 @@ const completeExampleTerraformDir = "examples/multizone-rule"
 const multiServiceExampleTerraformDir = "examples/multi-service-profile"
 const fsCloudExampleTerraformDir = "examples/fscloud"
 const updateExistingCBRZone = "examples/update-existing-zone-addresses"
+const multiResourceTerraformDir = "examples/multi-resource-rule"
 const permanentResourcesYaml = "../common-dev-assets/common-go-assets/common-permanent-resources.yaml"
 const fullyConfigurableDADir = "solutions/fully-configurable"
 
@@ -342,6 +343,20 @@ func TestRunUpdateCBRZone(t *testing.T) {
 		Testing:      t,
 		TerraformDir: updateExistingCBRZone,
 		Prefix:       "upd-zones",
+	})
+
+	output, err := options.RunTestConsistency()
+	assert.Nil(t, err, "This should not have errored")
+	assert.NotNil(t, output, "Expected some output")
+}
+
+func TestRunMultiResourceExample(t *testing.T) {
+	t.Parallel()
+
+	options := testhelper.TestOptionsDefaultWithVars(&testhelper.TestOptions{
+		Testing:      t,
+		TerraformDir: multiResourceTerraformDir,
+		Prefix:       "mrr-rule",
 	})
 
 	output, err := options.RunTestConsistency()
